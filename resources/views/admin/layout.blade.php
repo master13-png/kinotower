@@ -35,6 +35,7 @@
                 <a href="{{ route('admin.categories.index') }}" @if(request()->routeIs('admin.categories.*')) aria-current="page" @endif>Жанры</a>
                 <a href="{{ route('admin.films.index') }}" @if(request()->routeIs('admin.films.*')) aria-current="page" @endif>Фильмы</a>
                 <a href="{{ route('admin.users.index') }}" @if(request()->routeIs('admin.users.*')) aria-current="page" @endif>Пользователи</a>
+                <a href="{{ route('admin.reviews.index') }}" @if(request()->routeIs('admin.reviews.*')) aria-current="page" @endif>Отзывы</a>
             </nav>
         @endauth
 

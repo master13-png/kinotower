@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\FilmController;
 use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ReviewFilmController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('admin.')->group(function () {
@@ -27,5 +28,9 @@ Route::name('admin.')->group(function () {
         Route::resource('films.categories', CategoryFilmController::class)->only(['index', 'create', 'store', 'destroy']);
         Route::resource('users', UserController::class)->only(['index', 'destroy']);
         Route::patch('users/{user}/restore', [UserController::class, 'restore'])->whereNumber('user')->name('users.restore');
+        Route::get('reviews', [ReviewFilmController::class, 'index'])->name('reviews.index');
+        Route::get('films/{film}/reviews', [ReviewFilmController::class, 'index'])->withTrashed()->name('films.reviews.index');
+        Route::patch('reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('reviews.approved');
+        Route::delete('reviews/{review}', [ReviewFilmController::class, 'destroy'])->name('reviews.destroy');
     });
 });

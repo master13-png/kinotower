@@ -215,3 +215,5 @@ select {
 .record-details dt, .record-details dd { margin: 0; padding: 6px 9px; border-bottom: 1px solid #dce6ef; }
 .record-details dt { background: #e9f1fa; font-weight: bold; }
 .record-details dd { overflow-wrap: anywhere; }
+
+.review-message { white-space: pre-wrap; }
