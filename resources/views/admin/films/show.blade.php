@@ -14,6 +14,7 @@
         </div>
 
         <div class="record-links">
+            <a href="{{ route('admin.films.ratings.index', $film) }}">Оценки</a>
             <a href="{{ route('admin.films.reviews.index', $film) }}">Отзывы</a>
             <a href="{{ route('admin.films.categories.index', $film) }}">Управлять жанрами</a>
             <a href="{{ route('admin.films.index') }}">« Все фильмы</a>
