@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Country;
 use App\Models\Film;
-use Illuminate\Database\ForeignKeyConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -85,7 +85,7 @@ class FilmController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
-            'country_id' => ['required', 'integer', 'exists:countries,id'],
+            'country_id' => ['required', 'integer', 'min:1'],
             'duration' => ['required', 'integer', 'between:1,65535'],
             'year_of_issue' => ['required', 'integer', 'between:1901,2155'],
             'age' => ['required', 'integer', 'between:0,255'],
@@ -94,10 +94,13 @@ class FilmController extends Controller
             'link_video' => ['required', 'url:http,https', 'max:255'],
         ]);
 
-        try {
-            $film->fill($data)->save();
-        } catch (ForeignKeyConstraintViolationException) {
-            throw ValidationException::withMessages(['country_id' => 'Выбранная страна больше недоступна.']);
-        }
+        DB::transaction(function () use ($film, $data) {
+            if (Country::lockForUpdate()->find($data['country_id']) === null) {
+                throw ValidationException::withMessages(['country_id' => 'Выбранная страна больше недоступна.']);
+            }
+
+            $current = $film->exists ? Film::lockForUpdate()->findOrFail($film->id) : $film;
+            $current->fill($data)->save();
+        }, 3);
     }
 }

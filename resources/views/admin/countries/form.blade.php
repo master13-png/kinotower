@@ -12,8 +12,7 @@
                 @method('PUT')
             @endif
 
-            <label for="name">Название</label>
-            <input id="name" name="name" value="{{ old('name', $country->name) }}" maxlength="50" required>
+            @include('admin.partials.input', ['field' => 'name', 'title' => 'Название', 'value' => $country->name, 'required' => true, 'maxlength' => 50])
 
             <div class="form-actions">
                 <button class="button" type="submit">Сохранить</button>

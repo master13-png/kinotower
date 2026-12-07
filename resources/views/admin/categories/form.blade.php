@@ -12,14 +12,13 @@
                 @method('PUT')
             @endif
 
-            <label for="name">Название</label>
-            <input id="name" name="name" value="{{ old('name', $category->name) }}" maxlength="150" required>
+            @include('admin.partials.input', ['field' => 'name', 'title' => 'Название', 'value' => $category->name, 'required' => true, 'maxlength' => 150])
 
             <label for="parent_id">Родительский жанр</label>
             <select id="parent_id" name="parent_id">
                 <option value="">Без родительского жанра</option>
                 @foreach ($parents as $parent)
-                    <option value="{{ $parent->id }}" @selected((string) old('parent_id', $category->parent_id) === (string) $parent->id)>{{ $parent->name }}</option>
+                    <option value="{{ $parent->id }}" @selected(old('parent_id', $category->parent_id) == $parent->id)>{{ $parent->name }}</option>
                 @endforeach
             </select>
 

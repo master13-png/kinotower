@@ -1,15 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\CountryController;
-
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\FilmController;
 use App\Http\Controllers\Admin\CategoryFilmController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\ReviewFilmController;
+use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FilmController;
 use App\Http\Controllers\Admin\RatingFilmController;
+use App\Http\Controllers\Admin\ReviewFilmController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('admin.')->group(function () {

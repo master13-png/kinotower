@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Country;
-use Illuminate\Database\ForeignKeyConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class CountryController extends Controller
@@ -44,11 +45,15 @@ class CountryController extends Controller
 
     public function destroy(Country $country): RedirectResponse
     {
-        try {
-            $country->delete();
-        } catch (ForeignKeyConstraintViolationException) {
-            return back()->withErrors(['country' => 'Страна используется в каталоге фильмов.']);
-        }
+        DB::transaction(function () use ($country) {
+            $current = Country::lockForUpdate()->findOrFail($country->id);
+
+            if ($current->films()->withTrashed()->exists()) {
+                throw ValidationException::withMessages(['country' => 'Страна используется в каталоге фильмов.']);
+            }
+
+            $current->delete();
+        }, 3);
 
         return to_route('admin.countries.index')->with('status', 'Страна удалена.');
     }
