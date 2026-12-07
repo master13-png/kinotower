@@ -112,7 +112,8 @@ input {
 
 .button {
     cursor: pointer;
-    padding: 3px 14px;
+    padding: 5px 14px;
+    white-space: nowrap;
     border: 1px solid;
     border-color: #a5bdd5 #597994 #597994 #a5bdd5;
     background: linear-gradient(#fff, #ecf3fc 52%, #d2e0ee 53%, #e0ebf5);
@@ -185,7 +186,11 @@ a.button { display: inline-block; text-decoration: none; }
 .notice { margin: 0 0 12px; padding: 7px 12px; border: 1px solid #94b48e; background: #edf6eb; }
 .error-notice { padding-left: 28px; border-color: #c08e83; background: #fff1ee; color: #812b20; }
 .table-scroll { overflow-x: auto; }
-.stats td.actions { width: auto; text-align: right; }
+.stats td.actions {
+    text-align: right;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
 .actions > * + * { margin-left: 6px; }
 .inline-form { display: inline-block; }
 .catalog-form { max-width: 550px; background: #f4f7fb; }
