@@ -1,0 +1,79 @@
+:root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #10121a;
+    color: #f5f5ff;
+    --surface: #191d2a;
+    --line: #373d52;
+    --accent: #c4b5fd;
+    --muted: #b9bfd3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0; font-size: clamp(1.85rem, 5vw, 2.65rem); letter-spacing: -.045em; }
+.muted { color: var(--muted); line-height: 1.5; }
+
+.login-page {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    padding: 1.25rem;
+    background: radial-gradient(ellipse at 50% 0%, #2c2249, transparent 65%);
+}
+
+.login-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.4rem, 5vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
+    box-shadow: 0 1.75rem 5rem #0a0815aa;
+}
+
+.brand { display: flex; align-items: center; gap: .75rem; font-size: 1.15rem; font-weight: 750; margin: 0; }
+.login-card .brand { margin-bottom: 2rem; }
+.brand-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .55rem;
+    background: var(--accent);
+    color: #261840;
+    font-size: .8rem;
+}
+
+.login-card form { margin-top: 1.75rem; }
+label { display: block; margin: 1rem 0 .4rem; font-weight: 600; }
+input, button { font: inherit; }
+input {
+    width: 100%;
+    padding: .72rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    color: inherit;
+    background: #121622;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.error { color: #ffb5c6; font-size: .9rem; margin: .5rem 0 0; }
+.button {
+    cursor: pointer;
+    padding: .65rem 1rem;
+    font-weight: 700;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    background: var(--surface);
+}
+.button:hover { border-color: var(--accent); }
+.primary { width: 100%; margin-top: 1.5rem; background: var(--accent); color: #261840; border-color: transparent; }
+.primary:hover { background: #d8ccff; }
+.topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
+.container { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .85rem; }
+.dashboard { padding-block: clamp(2rem, 7vw, 4rem); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.stat { background: var(--surface); border: 1px solid var(--line); padding: 1.3rem; border-radius: .85rem; }
+.stat dt { color: var(--muted); }
+.stat dd { margin: .45rem 0 0; font-size: 2rem; font-weight: 700; color: var(--accent); }
