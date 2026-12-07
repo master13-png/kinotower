@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · Kinotower</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <script src="{{ asset('js/admin.js') }}" defer></script>
 </head>
 <body>
     <div class="site">
@@ -27,7 +28,24 @@
             @yield('toolbar')
         </div>
 
+        @auth('admin')
+            <nav class="admin-nav" aria-label="Разделы админки">
+                <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Обзор</a>
+                <a href="{{ route('admin.countries.index') }}" @if(request()->routeIs('admin.countries.*')) aria-current="page" @endif>Страны</a>
+            </nav>
+        @endauth
+
         <div class="page">
+            @if (session('status'))
+                <p class="notice" role="status">{{ session('status') }}</p>
+            @endif
+            @if (auth('admin')->check() && $errors->any())
+                <ul class="notice error-notice" role="alert">
+                    @foreach ($errors->all() as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
             @yield('content')
         </div>
 
