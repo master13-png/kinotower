@@ -204,3 +204,14 @@ select {
 .filters label { margin: 0 0 4px; }
 .record-links { margin: 12px 0; }
 .stats td { overflow-wrap: anywhere; }
+
+.form-hint { padding: 0 15px; }
+.record-details {
+    display: grid;
+    grid-template-columns: minmax(100px, max-content) minmax(0, 1fr);
+    margin: 0;
+    border: 1px solid #bccddd;
+}
+.record-details dt, .record-details dd { margin: 0; padding: 6px 9px; border-bottom: 1px solid #dce6ef; }
+.record-details dt { background: #e9f1fa; font-weight: bold; }
+.record-details dd { overflow-wrap: anywhere; }
