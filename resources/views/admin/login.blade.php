@@ -1,13 +1,11 @@
 @extends('admin.layout')
 
 @section('title', 'Вход')
-@section('body-class', 'login-page')
+@section('section', 'Вход')
 
 @section('content')
-    <main class="login-card">
-        <p class="brand"><span class="brand-icon" aria-hidden="true">▶</span> Kinotower</p>
-        <h1>Вход в админку</h1>
-        <p class="muted">Введите данные администратора.</p>
+    <main class="login-card panel">
+        <h1 class="panel-title">Вход в админку</h1>
 
         <form method="POST" action="{{ route('admin.login.store') }}">
             @csrf
@@ -27,7 +25,7 @@
                 <p id="password-error" class="error" role="alert">{{ $message }}</p>
             @enderror
 
-            <button class="button primary" type="submit">Войти</button>
+            <button class="button" type="submit">Войти</button>
         </form>
     </main>
 @endsection

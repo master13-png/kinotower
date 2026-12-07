@@ -1,29 +1,36 @@
 @extends('admin.layout')
 
 @section('title', 'Обзор')
+@section('section', 'Обзор каталога')
+
+@section('toolbar')
+    <form method="POST" action="{{ route('admin.logout') }}">
+        @csrf
+        <button class="button" type="submit">Выйти</button>
+    </form>
+@endsection
 
 @section('content')
-    <header class="topbar">
-        <div class="container topbar-inner">
-            <p class="brand"><span class="brand-icon" aria-hidden="true">▶</span> Kinotower</p>
-            <form method="POST" action="{{ route('admin.logout') }}">
-                @csrf
-                <button class="button" type="submit">Выйти</button>
-            </form>
-        </div>
-    </header>
-
-    <main class="container dashboard">
+    <main class="dashboard">
         <h1>Обзор каталога</h1>
-        <p class="muted">Вы вошли как {{ auth('admin')->user()->name }}.</p>
+        <p class="signed-in">Вы вошли как <strong>{{ auth('admin')->user()->name }}</strong>.</p>
 
-        <dl class="stats" aria-label="Статистика каталога">
-            @foreach ($stats as $label => $count)
-                <div class="stat">
-                    <dt>{{ $label }}</dt>
-                    <dd>{{ number_format($count, 0, ',', ' ') }}</dd>
-                </div>
-            @endforeach
-        </dl>
+        <table class="stats panel">
+            <caption class="panel-title">Статистика каталога</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Раздел</th>
+                    <th scope="col">Количество</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($stats as $label => $count)
+                    <tr>
+                        <th scope="row">{{ $label }}</th>
+                        <td>{{ number_format($count, 0, ',', ' ') }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </main>
 @endsection
