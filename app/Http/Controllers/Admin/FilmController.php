@@ -43,8 +43,7 @@ class FilmController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $film = new Film;
-        $this->save($request, $film);
+        $film = $this->save($request);
 
         return to_route('admin.films.show', $film)->with('status', 'Фильм добавлен.');
     }
@@ -78,10 +77,12 @@ class FilmController extends Controller
         return view('admin.films.form', [
             'film' => $film,
             'countries' => Country::orderBy('name')->get(),
+            'categories' => Category::orderBy('name')->get(),
+            'selectedCategories' => $film->exists ? $film->categories()->pluck('categories.id')->all() : [],
         ]);
     }
 
-    private function save(Request $request, Film $film): void
+    private function save(Request $request, ?Film $film = null): Film
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
@@ -92,15 +93,38 @@ class FilmController extends Controller
             'link_img' => ['nullable', 'url:http,https', 'max:255'],
             'link_kinopoisk' => ['nullable', 'url:http,https', 'max:255'],
             'link_video' => ['required', 'url:http,https', 'max:255'],
+            'genres_present' => ['sometimes', 'accepted'],
+            'category_ids' => ['sometimes', 'array'],
+            'category_ids.*' => ['required', 'integer', 'min:1', 'distinct'],
         ]);
 
-        DB::transaction(function () use ($film, $data) {
+        $categoryIds = array_key_exists('category_ids', $data) || isset($data['genres_present'])
+            ? ($data['category_ids'] ?? [])
+            : null;
+        unset($data['category_ids'], $data['genres_present']);
+
+        return DB::transaction(function () use ($film, $data, $categoryIds): Film {
             if (Country::lockForUpdate()->find($data['country_id']) === null) {
                 throw ValidationException::withMessages(['country_id' => 'Выбранная страна больше недоступна.']);
             }
 
-            $current = $film->exists ? Film::lockForUpdate()->findOrFail($film->id) : $film;
+            $current = $film ? Film::lockForUpdate()->findOrFail($film->id) : new Film;
             $current->fill($data)->save();
+
+            if ($categoryIds !== null) {
+                $available = Category::whereKey(array_map('intval', $categoryIds))
+                    ->orderBy('id')->lockForUpdate()->pluck('id')->all();
+
+                if (count($available) !== count($categoryIds)) {
+                    throw ValidationException::withMessages(['category_ids' => 'Один из выбранных жанров больше недоступен.']);
+                }
+
+                $attached = $current->categories()->pluck('categories.id')->all();
+                $current->categories()->detach(array_diff($attached, $available));
+                $current->categories()->syncWithoutDetaching($available);
+            }
+
+            return $current;
         }, 3);
     }
 }

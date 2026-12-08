@@ -180,3 +180,30 @@ test('reviews and ratings can be filtered per film and moderated after user remo
     $this->assertModelMissing($rating);
     $this->assertModelExists($otherRating);
 });
+
+test('film forms save genre selections and render the poster in both views', function () {
+    $this->actingAs(Admin::factory()->create(), 'admin');
+    $country = Country::factory()->create();
+    $first = Category::factory()->create();
+    $second = Category::factory()->create();
+    $data = catalogFilmData($country, 'Poster test') + ['link_img' => 'https://example.test/poster.jpg'];
+
+    $this->post(route('admin.films.store'), $data + ['category_ids' => [$first->id, $second->id]])
+        ->assertRedirect();
+    $film = Film::where('name', $data['name'])->firstOrFail();
+    expect($film->categories()->count())->toBe(2);
+
+    $this->get(route('admin.films.index'))->assertSee('src="'.$data['link_img'].'"', false);
+    $this->get(route('admin.films.show', $film))->assertSee('src="'.$data['link_img'].'"', false);
+    $this->get(route('admin.films.edit', $film))->assertSee('value="'.$first->id.'" checked', false);
+
+    $first->delete();
+    $this->put(route('admin.films.update', $film), $data + ['category_ids' => [$first->id]])
+        ->assertSessionHasErrors('category_ids');
+    expect($film->categories()->whereKey($second->id)->exists())->toBeTrue();
+
+    $this->put(route('admin.films.update', $film), $data + ['genres_present' => '1'])
+        ->assertRedirect(route('admin.films.show', $film));
+    expect($film->categories()->exists())->toBeFalse();
+    $this->assertDatabaseHas('category_films', ['film_id' => $film->id, 'category_id' => $first->id]);
+});

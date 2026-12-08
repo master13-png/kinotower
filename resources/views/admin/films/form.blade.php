@@ -32,6 +32,22 @@
             @include('admin.partials.input', ['field' => 'link_kinopoisk', 'title' => 'Ссылка на Кинопоиск', 'value' => $film->link_kinopoisk, 'type' => 'url', 'maxlength' => 255])
             @include('admin.partials.input', ['field' => 'link_video', 'title' => 'Ссылка на видео', 'value' => $film->link_video, 'required' => true, 'type' => 'url', 'maxlength' => 255])
 
+            <fieldset class="genre-options">
+                <legend>Жанры</legend>
+                @if ($categories->isEmpty())
+                    <a href="{{ route('admin.categories.create') }}">Добавить жанр в справочник</a>
+                @else
+                    <input type="hidden" name="genres_present" value="1">
+                    @php($checked = (array) old('category_ids', old('genres_present') ? [] : $selectedCategories))
+                    @foreach ($categories as $category)
+                        <label>
+                            <input type="checkbox" name="category_ids[]" value="{{ $category->id }}" @checked(in_array($category->id, $checked))>
+                            {{ $category->name }}
+                        </label>
+                    @endforeach
+                @endif
+            </fieldset>
+
             <div class="form-actions">
                 <button class="button" type="submit" @disabled($countries->isEmpty())>Сохранить</button>
                 <a href="{{ $film->exists ? route('admin.films.show', $film) : route('admin.films.index') }}">Отмена</a>

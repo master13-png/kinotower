@@ -35,10 +35,13 @@
 
         <div class="table-scroll">
             <table class="stats">
-                <thead><tr><th scope="col">Название</th><th scope="col">Год</th><th scope="col">Страна</th><th scope="col">Жанры</th><th scope="col">Действия</th></tr></thead>
+                <thead><tr><th scope="col" class="poster-cell">Постер</th><th scope="col">Название</th><th scope="col">Год</th><th scope="col">Страна</th><th scope="col">Жанры</th><th scope="col">Действия</th></tr></thead>
                 <tbody>
                     @forelse ($films as $film)
                         <tr>
+                            <td class="poster-cell">
+                                @include('admin.films.poster', ['eager' => false])
+                            </td>
                             <th scope="row"><a href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a></th>
                             <td>{{ $film->year_of_issue }}</td>
                             <td>{{ $film->country->name }}</td>
@@ -49,7 +52,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5">Фильмы не найдены.</td></tr>
+                        <tr><td colspan="6">Фильмы не найдены.</td></tr>
                     @endforelse
                 </tbody>
             </table>
