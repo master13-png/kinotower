@@ -25,14 +25,14 @@ class DemoCatalogSeeder extends Seeder
 
             $examples = [
                 [
-                    'id' => 279102, 'name' => 'ВАЛЛ·И', 'year' => 2008, 'duration' => 98, 'score' => 8.4,
+                    'id' => 279102, 'name' => 'ВАЛЛ·И', 'year' => 2008, 'duration' => 98, 'score' => 8.4, 'demo_ball' => 9,
                     'genres' => ['Мультфильм', 'Фантастика', 'Приключения'],
                     'video' => 'https://video.disney.com/watch/wall-e-4bd8003e33ca293a6ac45c67',
                     'review' => 'Демо-отзыв: удивительно, сколько эмоций роботы передают почти без слов.',
                     'approved' => true,
                 ],
                 [
-                    'id' => 89514, 'name' => 'Рататуй', 'year' => 2007, 'duration' => 111, 'score' => 8.1,
+                    'id' => 89514, 'name' => 'Рататуй', 'year' => 2007, 'duration' => 111, 'score' => 8.1, 'demo_ball' => 8,
                     'genres' => ['Мультфильм', 'Комедия'],
                     'video' => 'https://video.disney.com/watch/ratatouille-trailer-548985412be9afbe3c75ea63',
                     'review' => 'Демо-отзыв: кухонная суета смешная, а после финала хочется что-нибудь приготовить.',
@@ -52,6 +52,13 @@ class DemoCatalogSeeder extends Seeder
                     'link_video' => $example['video'],
                     'kinopoisk_rating' => $example['score'],
                 ]);
+
+                if (! $film->trashed() && ! $author->trashed()) {
+                    $film->ratings()->firstOrCreate(
+                        ['user_id' => $author->id],
+                        ['ball' => $example['demo_ball']],
+                    );
+                }
 
                 if (! $film->wasRecentlyCreated) {
                     continue;
