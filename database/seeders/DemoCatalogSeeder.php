@@ -75,11 +75,20 @@ class DemoCatalogSeeder extends Seeder
                 ]);
             }
 
-            foreach (['series/95323' => 8.1, 'film/801924' => 6.5] as $path => $score) {
+            foreach (['series/95323' => [8.1, 9], 'film/801924' => [6.5, 7]] as $path => [$score, $ball]) {
                 $url = 'https://www.kinopoisk.ru/'.$path.'/';
-                Film::whereNull('kinopoisk_rating')
-                    ->where(fn ($query) => $query->where('link_kinopoisk', $url)->orWhere('link_kinopoisk', 'like', $url.'?%'))
-                    ->update(['kinopoisk_rating' => $score]);
+                $films = Film::where(fn ($query) => $query->where('link_kinopoisk', $url)
+                    ->orWhere('link_kinopoisk', 'like', $url.'?%'))->get();
+
+                foreach ($films as $film) {
+                    if ($film->kinopoisk_rating === null) {
+                        $film->update(['kinopoisk_rating' => $score]);
+                    }
+
+                    if (! $author->trashed()) {
+                        $film->ratings()->firstOrCreate(['user_id' => $author->id], ['ball' => $ball]);
+                    }
+                }
             }
         });
     }
