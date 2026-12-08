@@ -186,12 +186,14 @@ test('film forms save genre selections and render the poster in both views', fun
     $country = Country::factory()->create();
     $first = Category::factory()->create();
     $second = Category::factory()->create();
-    $data = catalogFilmData($country, 'Poster test') + ['link_img' => 'https://example.test/poster.jpg'];
+    $data = catalogFilmData($country, 'Poster test') + ['link_img' => 'https://example.test/poster.jpg', 'kinopoisk_rating' => '8.4'];
 
     $this->post(route('admin.films.store'), $data + ['category_ids' => [$first->id, $second->id]])
         ->assertRedirect();
     $film = Film::where('name', $data['name'])->firstOrFail();
     expect($film->categories()->count())->toBe(2);
+    expect($film->kinopoisk_rating)->toBe('8.4');
+    $this->get(route('admin.films.show', $film))->assertSee('8.4 / 10');
 
     $this->get(route('admin.films.index'))->assertSee('src="'.$data['link_img'].'"', false);
     $this->get(route('admin.films.show', $film))->assertSee('src="'.$data['link_img'].'"', false);

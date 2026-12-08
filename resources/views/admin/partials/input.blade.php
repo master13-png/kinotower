@@ -4,5 +4,6 @@
        value="{{ is_scalar($inputValue) ? $inputValue : '' }}"
        @isset($maxlength) maxlength="{{ $maxlength }}" @endisset
        @isset($min) min="{{ $min }}" @endisset
+       @isset($step) step="{{ $step }}" @endisset
        @isset($max) max="{{ $max }}" @endisset
        @if ($required ?? false) required @endif>

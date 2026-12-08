@@ -12,7 +12,12 @@ class Film extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['name', 'country_id', 'duration', 'year_of_issue', 'age', 'link_img', 'link_kinopoisk', 'link_video'];
+    protected $fillable = ['name', 'country_id', 'duration', 'year_of_issue', 'age', 'link_img', 'link_kinopoisk', 'kinopoisk_rating', 'link_video'];
+
+    protected function casts(): array
+    {
+        return ['kinopoisk_rating' => 'decimal:1'];
+    }
 
     public function country(): BelongsTo
     {

@@ -30,6 +30,7 @@
             @include('admin.partials.input', ['field' => 'age', 'title' => 'Возрастное ограничение', 'value' => $film->age, 'required' => true, 'type' => 'number', 'min' => 0, 'max' => 255])
             @include('admin.partials.input', ['field' => 'link_img', 'title' => 'Ссылка на постер', 'value' => $film->link_img, 'type' => 'url', 'maxlength' => 255])
             @include('admin.partials.input', ['field' => 'link_kinopoisk', 'title' => 'Ссылка на Кинопоиск', 'value' => $film->link_kinopoisk, 'type' => 'url', 'maxlength' => 255])
+            @include('admin.partials.input', ['field' => 'kinopoisk_rating', 'title' => 'Рейтинг Кинопоиска (из 10)', 'value' => $film->kinopoisk_rating, 'type' => 'number', 'min' => 0, 'max' => 10, 'step' => '0.1'])
             @include('admin.partials.input', ['field' => 'link_video', 'title' => 'Ссылка на видео', 'value' => $film->link_video, 'required' => true, 'type' => 'url', 'maxlength' => 255])
 
             <fieldset class="genre-options">

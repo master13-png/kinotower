@@ -92,6 +92,7 @@ class FilmController extends Controller
             'age' => ['required', 'integer', 'between:0,255'],
             'link_img' => ['nullable', 'url:http,https', 'max:255'],
             'link_kinopoisk' => ['nullable', 'url:http,https', 'max:255'],
+            'kinopoisk_rating' => ['nullable', 'numeric', 'between:0,10', 'decimal:0,1'],
             'link_video' => ['required', 'url:http,https', 'max:255'],
             'genres_present' => ['sometimes', 'accepted'],
             'category_ids' => ['sometimes', 'array'],

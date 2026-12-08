@@ -35,7 +35,7 @@
 
         <div class="table-scroll">
             <table class="stats">
-                <thead><tr><th scope="col" class="poster-cell">Постер</th><th scope="col">Название</th><th scope="col">Год</th><th scope="col">Страна</th><th scope="col">Жанры</th><th scope="col">Действия</th></tr></thead>
+                <thead><tr><th scope="col" class="poster-cell">Постер</th><th scope="col">Название</th><th scope="col">Год</th><th scope="col">Страна</th><th scope="col">Жанры</th><th scope="col">Кинопоиск</th><th scope="col">Действия</th></tr></thead>
                 <tbody>
                     @forelse ($films as $film)
                         <tr>
@@ -46,13 +46,14 @@
                             <td>{{ $film->year_of_issue }}</td>
                             <td>{{ $film->country->name }}</td>
                             <td>{{ $film->categories->pluck('name')->join(', ') ?: '—' }}</td>
+                            <td>{{ $film->kinopoisk_rating ?? '—' }}</td>
                             <td class="actions">
                                 <a href="{{ route('admin.films.edit', $film) }}">Изменить</a>
                                 @include('admin.partials.delete', ['action' => route('admin.films.destroy', $film), 'label' => 'Удалить'])
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6">Фильмы не найдены.</td></tr>
+                        <tr><td colspan="7">Фильмы не найдены.</td></tr>
                     @endforelse
                 </tbody>
             </table>

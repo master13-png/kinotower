@@ -28,6 +28,7 @@
                 <dt>Длительность</dt><dd>{{ $film->duration }} мин.</dd>
                 <dt>Возрастное ограничение</dt><dd>{{ $film->age }}+</dd>
                 <dt>Жанры</dt><dd>{{ $film->categories->pluck('name')->join(', ') ?: '—' }}</dd>
+                <dt>Рейтинг Кинопоиска</dt><dd>{{ $film->kinopoisk_rating === null ? '—' : $film->kinopoisk_rating.' / 10' }}</dd>
                 @foreach (['Кинопоиск' => $film->link_kinopoisk, 'Видео' => $film->link_video] as $title => $url)
                     <dt>{{ $title }}</dt>
                     <dd>
