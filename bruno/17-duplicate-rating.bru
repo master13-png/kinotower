@@ -1,0 +1,38 @@
+meta {
+  name: duplicate-rating
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/ratings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": "{{filmId}}",
+    "ball": 4
+  }
+}
+
+tests {
+  test("HTTP 401", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.message).to.equal("Score exist");
+  });
+}

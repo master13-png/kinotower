@@ -1,0 +1,31 @@
+meta {
+  name: revoked-token
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("HTTP 401", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.message).to.equal("Unauthenticated.");
+  });
+}

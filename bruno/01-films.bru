@@ -1,0 +1,29 @@
+meta {
+  name: films
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/films?size=1&sortBy=name&sortDir=asc
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.films).to.have.lengthOf(1);
+    expect(body.size).to.equal(1);
+    bru.setVar("filmId", String(body.films[0].id));
+  });
+}

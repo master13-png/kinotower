@@ -1,0 +1,28 @@
+meta {
+  name: genders
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/genders
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.genders).to.be.an("array").that.is.not.empty;
+    bru.setVar("genderId", String(body.genders[0].id));
+  });
+}

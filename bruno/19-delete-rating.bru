@@ -1,0 +1,26 @@
+meta {
+  name: delete-rating
+  type: http
+  seq: 19
+}
+
+delete {
+  url: {{baseUrl}}/users/{{userId}}/ratings/{{ratingId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("HTTP 204", function () {
+    expect(res.getStatus()).to.equal(204);
+    expect(res.getBody() ?? "").to.equal("");
+  });
+}

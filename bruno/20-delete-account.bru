@@ -1,0 +1,26 @@
+meta {
+  name: delete-account
+  type: http
+  seq: 20
+}
+
+delete {
+  url: {{baseUrl}}/users
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("HTTP 204", function () {
+    expect(res.getStatus()).to.equal(204);
+    expect(res.getBody() ?? "").to.equal("");
+  });
+}

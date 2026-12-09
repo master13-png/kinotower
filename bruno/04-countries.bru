@@ -1,0 +1,27 @@
+meta {
+  name: countries
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/countries
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.countries).to.be.an("array");
+  });
+}

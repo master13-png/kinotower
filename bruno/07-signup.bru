@@ -1,0 +1,46 @@
+meta {
+  name: signup
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/auth/signup
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "fio": "Bruno Test",
+    "email": "{{testEmail}}",
+    "password": "{{testPassword}}",
+    "birthday": "2005-06-15",
+    "gender_id": "{{genderId}}"
+  }
+}
+
+script:pre-request {
+  const suffix = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  bru.setVar("testEmail", "bruno-" + suffix + "@example.test");
+  bru.setVar("testPassword", "Bruno-test-" + suffix + "-only");
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.status).to.equal("success");
+    expect(body.token).to.be.a("string").that.is.not.empty;
+    bru.setVar("token", body.token);
+    bru.setVar("userId", String(body.id));
+  });
+}

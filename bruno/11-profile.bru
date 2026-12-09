@@ -1,0 +1,33 @@
+meta {
+  name: profile
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.email).to.equal(bru.getVar("testEmail"));
+    expect(body).to.have.property("ratingCount");
+    expect(body).not.to.have.property("password");
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: list-my-ratings
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}/ratings
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.ratings.map((rating) => String(rating.id))).to.include(bru.getVar("ratingId"));
+  });
+}

@@ -1,0 +1,39 @@
+meta {
+  name: create-rating
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/ratings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": "{{filmId}}",
+    "ball": 5
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.score).to.equal(5);
+    bru.setVar("ratingId", String(body.id));
+  });
+}

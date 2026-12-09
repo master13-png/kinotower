@@ -1,0 +1,40 @@
+meta {
+  name: create-review
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/reviews
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "film_id": "{{filmId}}",
+    "message": "Demo review submitted by Bruno."
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("content-type")).to.include("application/json");
+  });
+
+  test("Response contract", function () {
+    const body = res.getBody();
+    expect(body.is_approved).to.equal(0);
+    expect(String(body.film.id)).to.equal(bru.getVar("filmId"));
+    bru.setVar("reviewId", String(body.id));
+  });
+}
